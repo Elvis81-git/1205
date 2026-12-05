@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資訊科技 線上正式測驗系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 頁面 1：考前登入與範圍說明 -->
+  <main id="view-lobby" class="view active">
+    <div class="lobby-wrapper">
+      <header class="lobby-header">
+        <div class="badge-pill">資訊科技科・線上正式評量</div>
+        <h1>資訊科技 正式測驗系統</h1>
+        <p class="subtitle">請填寫完整考生資料後開始作答；本系統採隨機抽題與選項洗牌，交卷後方顯示成績與解析。</p>
+      </header>
+
+      <div class="lobby-grid">
+        <!-- 左側：考生登入與考卷設定 -->
+        <section class="card card-login">
+          <h2 class="card-title">
+            <span class="icon-circle">1</span>
+            考生資料登錄
+          </h2>
+
+          <form id="login-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="student-class">班級 <span class="req">*</span></label>
+                <input type="text" id="student-class" name="studentClass" placeholder="例如：高一甲、101" maxlength="20" required autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="student-seat">座號 <span class="req">*</span></label>
+                <input type="text" id="student-seat" name="studentSeat" placeholder="例如：05" maxlength="10" required autocomplete="off" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="student-name">姓名 <span class="req">*</span></label>
+              <input type="text" id="student-name" name="studentName" placeholder="請輸入真實姓名" maxlength="30" required autocomplete="off">
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-group">
+              <label>考卷規格（單選題・滿分 100 分）</label>
+              <div class="preset-grid" id="exam-presets" role="radiogroup" aria-label="考卷規格選擇">
+                <button type="button" class="preset-btn" data-count="25" data-minutes="25">
+                  <strong>25 題</strong>
+                  <span>25 分鐘・每題 4 分</span>
+                </button>
+                <button type="button" class="preset-btn active" data-count="40" data-minutes="40">
+                  <strong>40 題（推薦）</strong>
+                  <span>40 分鐘・每題 2.5 分</span>
+                </button>
+                <button type="button" class="preset-btn" data-count="50" data-minutes="50">
+                  <strong>50 題</strong>
+                  <span>50 分鐘・每題 2 分</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+
+            <div class="rules-box">
+              <h3>考場規則與作答須知</h3>
+              <ul>
+                <li>全部為<strong>單選題</strong>，系統依四章節比例從題庫隨機抽題，並自動打亂選項順序。</li>
+                <li>按下「開始正式測驗」後立即開始<strong>倒數計時</strong>，時間結束將自動收卷批改。</li>
+                <li>測驗進行中<strong>不會顯示正確答案</strong>；切換分頁或離開視窗將記錄次數於成績單上。</li>
+                <li>交卷後將產生含驗證碼之個人成績單，可下載 PNG 圖卡、CSV 紀錄或列印 PDF。</li>
+              </ul>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="btn-start-exam">
+              開始正式測驗
+            </button>
+          </form>
+        </section>
+
+        <!-- 右側：本次考試範圍明列 -->
+        <aside class="card card-scope">
+          <h2 class="card-title">
+            <span class="icon-circle">2</span>
+            本次測驗命題範圍
+          </h2>
+          <p class="scope-intro">題庫依據課本 Ch1～Ch4 PDF 嚴格編製（共 <strong id="total-bank-count">100</strong> 題單選題庫）：</p>
+
+          <div class="scope-list">
+            <div class="scope-item">
+              <div class="scope-head">
+                <span class="ch-tag ch1">Ch1</span>
+                <strong>系統平台簡介</strong>
+              </div>
+              <p class="scope-inc"><span class="tag-inc">包含</span> 系統平台概念、1-1 硬體（主機/主機板/連接埠/CPU/記憶體/輸出入與行動裝置）、軟體（作業系統/公用程式/應用軟體）、網路（LAN/WAN/Internet）</p>
+              <p class="scope-exc"><span class="tag-exc">排除</span> 1-2 系統平台與雲端服務的運作（SaaS、PaaS、IaaS）</p>
+            </div>
+
+            <div class="scope-item">
+              <div class="scope-head">
+                <span class="ch-tag ch2">Ch2</span>
+                <strong>系統平台－運作與未來發展</strong>
+              </div>
+              <p class="scope-inc"><span class="tag-inc">包含</span> 2-1 工作排程（FCFS/SJF/PS）、資源管理、運作流程、分散式系統、網路傳輸媒介與連結裝置；2-2 未來發展趨勢（雲端化、微型化、AI、物聯網）</p>
+              <p class="scope-exc"><span class="tag-exc">排除</span> 通訊協定（OSI、TCP/IP）、網路路由演算法（RIP、OSPF）</p>
+            </div>
+
+            <div class="scope-item">
+              <div class="scope-head">
+                <span class="ch-tag ch3">Ch3</span>
+                <strong>資料處理</strong>
+              </div>
+              <p class="scope-inc"><span class="tag-inc">包含</span> 3-1 資料與資訊（GIGO、資料處理過程）、資料處理常用方法（批次處理、即時處理、交談式處理）</p>
+              <p class="scope-exc"><span class="tag-exc">排除</span> 3-2 試算表軟體（Excel）與資料庫軟體等其他章節</p>
+            </div>
+
+            <div class="scope-item">
+              <div class="scope-head">
+                <span class="ch-tag ch4">Ch4</span>
+                <strong>數位資料處理的基本方法與資料分析</strong>
+              </div>
+              <p class="scope-inc"><span class="tag-inc">包含</span> 全章：4-1 資料清理/整合/轉換/篩選、4-2 資料分析與資料探勘（特性與分類/群聚/關聯分析）、課外閱讀「巨量資料 Big Data」</p>
+            </div>
+          </div>
+
+          <div class="bank-summary" id="bank-summary"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁面 2：正式測驗作答區 -->
+  <section id="view-exam" class="view">
+    <header class="exam-topbar">
+      <div class="topbar-inner">
+        <div class="student-badge">
+          <span class="student-meta" id="exam-student-info">班級 座號 姓名</span>
+          <span class="exam-progress-text" id="exam-progress-text">已作答 0 / 40</span>
+        </div>
+
+        <div class="timer-group">
+          <div class="timer-pill" id="timer-pill" aria-live="polite">
+            <span class="timer-label">剩餘時間</span>
+            <span class="timer-value" id="timer-display">40:00</span>
+          </div>
+          <button type="button" class="btn btn-danger" id="btn-submit-top">交卷</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="exam-progress-bar" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <div id="tab-warning-banner" class="warning-banner" role="alert" hidden>
+      <span>⚠️ 系統偵測到您剛才離開測驗畫面（累計 <strong id="tab-leave-count">0</strong> 次），此紀錄將顯示於最終成績單中。請專心作答！</span>
+      <button type="button" class="banner-close" id="btn-close-banner" aria-label="關閉提示">✕</button>
+    </div>
+
+    <div class="exam-layout">
+      <!-- 左側：題目作答區 -->
+      <div class="exam-main">
+        <article class="card question-card">
+          <div class="question-header">
+            <div class="q-meta-left">
+              <span class="q-number" id="q-number">第 1 題</span>
+              <span class="ch-tag" id="q-chapter-tag">Ch1</span>
+            </div>
+            <button type="button" class="btn-flag" id="btn-flag-question" aria-pressed="false">
+              <span class="flag-icon">🚩</span>
+              <span class="flag-label">標記待檢查</span>
+            </button>
+          </div>
+
+          <div class="question-stem" id="q-stem"></div>
+          <div class="question-extra" id="q-extra" hidden></div>
+
+          <div class="options-list" id="q-options" role="radiogroup" aria-labelledby="q-stem"></div>
+
+          <div class="question-footer">
+            <button type="button" class="btn btn-secondary" id="btn-prev">← 上一題</button>
+            <span class="shortcut-hint">快捷鍵：1～4 選答・← / → 換題</span>
+            <button type="button" class="btn btn-primary" id="btn-next">下一題 →</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 右側：答題卡 -->
+      <aside class="exam-sidebar">
+        <div class="card sheet-card">
+          <div class="sheet-header">
+            <h3>答題卡</h3>
+            <span class="sheet-stats" id="sheet-stats">0 / 40</span>
+          </div>
+          <div class="sheet-legend">
+            <span><i class="dot dot-current"></i>目前</span>
+            <span><i class="dot dot-answered"></i>已答</span>
+            <span><i class="dot dot-flagged"></i>標記</span>
+            <span><i class="dot dot-empty"></i>未答</span>
+          </div>
+          <div class="sheet-grid" id="answer-sheet-grid"></div>
+          <div class="sheet-footer">
+            <div class="leave-counter">
+              離開畫面紀錄：<strong id="sidebar-leave-count">0 次</strong>
+            </div>
+            <button type="button" class="btn btn-danger btn-block" id="btn-submit-sidebar">
+              確認交卷並計分
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 頁面 3：交卷成績單與解析 -->
+  <section id="view-result" class="view">
+    <div class="result-wrapper">
+      <div class="card result-hero">
+        <div class="result-hero-top">
+          <div>
+            <div class="badge-pill">正式測驗成績單</div>
+            <h1 id="result-title">資訊科技 評量結果</h1>
+            <p class="result-student-line" id="result-student-line"></p>
+          </div>
+          <div class="score-box" id="score-box">
+            <div class="score-label">總分</div>
+            <div class="score-number" id="result-score">0</div>
+            <div class="score-grade" id="result-grade">—</div>
+          </div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-item">
+            <span class="metric-label">答對題數</span>
+            <strong class="metric-value" id="metric-correct">0 / 40</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">作答用時</span>
+            <strong class="metric-value" id="metric-duration">00:00</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">交卷時間</span>
+            <strong class="metric-value" id="metric-submitted">—</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">離開畫面次數</span>
+            <strong class="metric-value" id="metric-leaves">0 次</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">成績單驗證碼</span>
+            <strong class="metric-value mono" id="metric-code">—</strong>
+          </div>
+        </div>
+
+        <div class="result-actions no-print">
+          <button type="button" class="btn btn-primary" id="btn-download-png">🖼️ 下載成績單圖卡 (PNG)</button>
+          <button type="button" class="btn btn-secondary" id="btn-download-csv">📊 匯出成績紀錄 (CSV)</button>
+          <button type="button" class="btn btn-secondary" id="btn-print">🖨️ 列印 / 另存 PDF</button>
+          <button type="button" class="btn btn-outline" id="btn-retake">🔄 回到首頁重新測驗</button>
+        </div>
+      </div>
+
+      <!-- 各章節診斷分析 -->
+      <section class="card chapter-analysis">
+        <h2 class="section-heading">各章節作答表現分析</h2>
+        <div class="chapter-bars" id="chapter-bars"></div>
+      </section>
+
+      <!-- 試題詳細解析 -->
+      <section class="card review-section">
+        <div class="review-header">
+          <h2 class="section-heading">試題檢閱與詳細解析</h2>
+          <div class="filter-tabs no-print" id="review-filters" role="tablist">
+            <button type="button" class="filter-btn active" data-filter="all">全部題目</button>
+            <button type="button" class="filter-btn" data-filter="wrong">僅看錯題</button>
+            <button type="button" class="filter-btn" data-filter="correct">僅看答對</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 交卷二次確認 Modal -->
+  <div id="submit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <h2 id="modal-title">確認交卷？</h2>
+      <p id="modal-message"></p>
+      <div id="modal-unanswered" class="modal-unanswered" hidden></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-submit">返回檢查</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-submit">確定交卷</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 離線可用：以傳統 script 載入題庫與主程式，雙擊 index.html 無 CORS 問題 -->
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
